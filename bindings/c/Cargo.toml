@@ -1,0 +1,24 @@
+[package]
+name = "melee-replay-c"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Saavylab LLC <jayson@saavylab.com>"]
+repository = "https://github.com/texturesgg/melee-replay"
+description = "C99 ABI bindings for melee-replay"
+publish = false
+
+[lib]
+name = "melee_replay"
+crate-type = ["staticlib", "cdylib"]
+doc = false
+doctest = false
+
+[dependencies]
+melee-replay = { path = "../..", features = ["c-api"] }
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

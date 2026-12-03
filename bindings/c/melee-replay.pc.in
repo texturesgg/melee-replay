@@ -1,0 +1,11 @@
+prefix=@PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: melee-replay
+Description: C99 ABI for melee-replay (Super Smash Bros. Melee replay library)
+Version: @VERSION@
+Libs: -L${libdir} -lmelee_replay
+Libs.private: -lpthread -ldl -lm
+Cflags: -I${includedir}
