@@ -17,8 +17,8 @@ include = ["/Cargo.toml", "/LICENSE", "/README.md", "/include/**", "/src/**", "/
 
 [features]
 default = []
-# Optional serde/serde_json serialization for replay models and diff reports.
-serde = ["dep:serde", "dep:serde_json"]
+# Optional serde serialization for replay models and diff reports.
+serde = ["dep:serde"]
 # Optional C99/C++17 FFI (`melee_replay_*` and `melee_slp_writer_*` symbols)
 # for C/C++ hosts and Rust-bundling staticlib hosts (single source of truth
 # for `bindings/c`).
@@ -26,10 +26,10 @@ c-api = []
 
 [dependencies]
 serde = { version = "1", features = ["derive"], optional = true }
-serde_json = { version = "1", optional = true }
 thiserror = "2"
 
 [dev-dependencies]
+serde_json = "1"
 tempfile = "3"
 
 [package.metadata.docs.rs]

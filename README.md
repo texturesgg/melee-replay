@@ -2,7 +2,7 @@
 
 A clean, lean, zero-Apache-Arrow *Super Smash Bros. Melee* replay library in pure Rust with opt-in C99/C++17 bindings (`bindings/c`). Supports Slippi **`.slp`** today and is designed around a format-extensible core (`ReplayFormat`, `detect_format`, `parse_replay`) ready for Gelee's upcoming replay format and future open specs (MEP-4).
 
-`melee-replay` is MIT-licensed, zero-`unsafe` by default (`#![forbid(unsafe_code)]` on every Rust core module), compiles cleanly to `wasm32-unknown-unknown`, and depends only on `thiserror` (with optional `serde`/`serde_json`).
+`melee-replay` is MIT-licensed, zero-`unsafe` by default (`#![forbid(unsafe_code)]` on every Rust core module), compiles cleanly to `wasm32-unknown-unknown`, and depends only on `thiserror` (with optional `serde`).
 
 ## Features
 

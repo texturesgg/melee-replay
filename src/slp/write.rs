@@ -121,15 +121,15 @@ impl<W: Write + Seek> SlpWriter<W> {
         buf[0x05..0x13D].copy_from_slice(&raw_info);
         buf[0x13D..0x141].copy_from_slice(&start.random_seed.to_be_bytes());
 
-        for port in 0..MAX_PORTS {
+        for (port, toggles) in start.ucf_toggles.iter().enumerate() {
             let base = 0x141 + port * 8;
-            buf[base..base + 4].copy_from_slice(&start.ucf_toggles[port][0].to_be_bytes());
-            buf[base + 4..base + 8].copy_from_slice(&start.ucf_toggles[port][1].to_be_bytes());
+            buf[base..base + 4].copy_from_slice(&toggles[0].to_be_bytes());
+            buf[base + 4..base + 8].copy_from_slice(&toggles[1].to_be_bytes());
         }
 
-        for port in 0..MAX_PORTS {
+        for (port, player) in start.players.iter().enumerate() {
             let base = 0x161 + port * 16;
-            encode_fixed_cstr(&start.players[port].nametag, &mut buf[base..base + 16]);
+            encode_fixed_cstr(&player.nametag, &mut buf[base..base + 16]);
         }
 
         buf[0x1A1] = u8::from(start.is_pal);
